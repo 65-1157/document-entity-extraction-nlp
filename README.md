@@ -1,4 +1,3 @@
-cat > README.md << 'EOF'
 
 \# Document Entity Extraction NLP
 
