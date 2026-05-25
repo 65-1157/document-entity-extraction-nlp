@@ -5,11 +5,13 @@ import pandas as pd
 from src.text_loader import load_texts_from_folder
 from src.preprocessing import preprocess_text
 from src.entity_extractor import load_nlp_model, extract_entities
+from src.report_generator import generate_entity_report
 
 
 def run_pipeline(
     input_folder: str | Path = "data/raw",
     output_file: str | Path = "data/processed/entities.csv",
+    report_file: str | Path = "reports/entity_extraction_report.md",
     model_name: str = "en_core_web_sm",
 ) -> pd.DataFrame:
     """
@@ -21,6 +23,8 @@ def run_pipeline(
         Folder containing raw .txt documents.
     output_file : str | Path
         CSV file where extracted entities will be saved.
+    report_file : str | Path
+        Markdown report file generated from the extracted entities.
     model_name : str
         spaCy model name.
 
@@ -68,5 +72,7 @@ def run_pipeline(
 
     output_file.parent.mkdir(parents=True, exist_ok=True)
     result_df.to_csv(output_file, index=False)
+
+    generate_entity_report(result_df, report_file)
 
     return result_df
